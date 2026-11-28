@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>봉담꿈꾸는아이들어린이집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Jua&family=Gaegu:wght@700&family=Dongle:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 아이 꿈을 함께 만드는 곳이라고 선언하는 브랜드 포스터
+   IDEA: ZIGULAB형 상단 — 브랜드 컬러 한 색으로 꽉 찬 첫 화면, 중앙 로고·알약 메뉴·큰 선언 문구·버튼 하나
+   PICTURE: 실제 원 사진 자리(날짜 칩 카드), 일러스트 없음
+   COLOUR and TYPE: 햇살 노랑(브랜드) + 먹색 + 깊은 초록 밴드, 크림 본문 / 두꺼운 고딕 900
+   LAYOUT: 노랑 포스터 히어로 → 망설임 → 세 가지 약속 → 초록 철학 밴드 → 프로그램 → 초록 대기현황 밴드 → 입학 상담 */
+:root{color-scheme:light;
+--sun:#FFD84D;--sunL:#FFE9A0;--sunD:#F5C532;--ink:#2B2310;--sub:#5C564A;--ter:#8A8374;
+--grn:#3E8ECC;--grnD:#2A6EA6;--coral:#FF7555;--coralD:#F55A36;--cream:#FFFDF4;--card:#FFFFFF;--line:#F0E8D5;
+--sh:0 10px 30px rgba(97,78,10,.1),0 2px 6px rgba(97,78,10,.06)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 'Noto Sans KR',-apple-system,system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:900;letter-spacing:-.04em;line-height:1.32;text-wrap:balance}
+h3{font-weight:700;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.sec{padding:clamp(72px,9vw,116px) 0}
+.eye{display:inline-block;color:var(--grn);font-weight:700;font-size:15px;margin-bottom:12px}
+.h2{font-size:clamp(25px,3.3vw,36px)}
+.lead{color:var(--sub);font-size:clamp(16px,1.6vw,17.5px);margin-top:14px}
+.c{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:linear-gradient(135deg,var(--coral),var(--coralD));color:#fff;font-weight:700;font-size:16.5px;border:0;box-shadow:0 8px 20px rgba(245,90,54,.32);transition:transform .15s,opacity .15s,box-shadow .15s}
+.btn:hover{opacity:.92;transform:translateY(-2px);box-shadow:0 12px 24px rgba(245,90,54,.38)}.btn:active{transform:scale(.98)}
+.btn.wht{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+:focus-visible{outline:3px solid var(--grnD);outline-offset:2px}
+.small{font-size:13.5px;color:var(--ter);margin-top:14px}
+/* 사진 */
+.ph{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(140deg,#F2EADB,#E9EDE3 60%,#E6E2D4);display:flex;align-items:flex-end;box-shadow:var(--sh)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{position:relative;margin:13px;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:500;color:var(--sub)}
+/* ── 노랑 포스터 히어로 (헤더 통합) ── */
+.hero{background:linear-gradient(175deg,#FFF1BC 0%,var(--sun) 46%,#FFC93C 100%);color:var(--ink)}
+.hero .wave{display:block;width:100%;height:clamp(34px,6vw,76px);margin-bottom:-1px}
+.hbar{position:sticky;top:0;z-index:50;background:rgba(255,241,188,.92);backdrop-filter:blur(8px)}
+.hbar.stuck{background:rgba(255,226,138,.94);box-shadow:0 6px 18px rgba(97,78,10,.12)}
+.hbar .in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wordmark{font-weight:900;font-size:clamp(16px,2.2vw,20px);letter-spacing:-.045em;white-space:nowrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:#fff;font-size:14px;font-weight:700;transition:background .15s,color .15s}
+.pill:hover{background:var(--ink);color:#fff}
+.pill.dark{background:linear-gradient(135deg,var(--coral),var(--coralD));color:#fff}.pill.dark:hover{opacity:.85}
+.mb{display:none;width:44px;height:44px;border:0;background:none;border-radius:12px;color:var(--ink)}
+@media(max-width:820px){.mb{display:grid;place-items:center}.hbar .pills{display:none;position:absolute;top:64px;left:0;right:0;background:var(--sun);flex-direction:column;align-items:stretch;padding:8px 20px 20px;gap:6px;box-shadow:0 12px 20px rgba(32,28,18,.08)}.hbar .pills.open{display:flex}.hbar .pill{background:#fff;justify-content:center;min-height:48px;font-size:15px}}
+/* ── 패럴랙스 장면 ── */
+.pin{height:320vh;position:relative}
+.scene{position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(#BFE3F7 0%,#DCEFFA 70%,#CBE9A8 100%)}
+.ly{position:absolute;pointer-events:none;will-change:transform}
+.ly.sky{left:-4%;top:-3%;width:108%;height:76%;object-fit:cover}
+.ly.pln{right:13%;top:9%;width:clamp(80px,10vw,160px)}
+.ly.bld{right:6%;bottom:33%;width:clamp(250px,31vw,480px);transform-origin:57% 80%}
+.grassbase{position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(#CDE8A6,#A8D97E)}
+.ly.hil{left:-6%;bottom:15%;width:88vw;min-width:560px;transform-origin:30% 100%}
+.ly.kid{left:50%;bottom:3%;width:clamp(300px,44vw,640px);margin-left:calc(clamp(300px,44vw,640px)/-1.9);transform-origin:50% 100%}
+.ly.flw{left:-8%;bottom:-3%;width:120vw;min-width:700px;transform-origin:40% 100%}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:13vh 20px 0;text-align:center;opacity:0;pointer-events:none}
+.hero .where{font-size:14px;font-weight:700;letter-spacing:.02em;opacity:.8}
+.hero h1{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(27px,5vw,56px);line-height:1.32;margin-top:14px;text-shadow:0 2px 26px rgba(255,255,255,.85),0 0 10px rgba(255,255,255,.6)}
+.hero h1 .l2{display:block}
+.hero .sub{margin:18px auto 0;max-width:34em;font-size:clamp(15px,1.6vw,17.5px);font-weight:500;line-height:1.75;color:#3F3A2C;text-shadow:0 1px 14px rgba(255,255,255,.8)}
+.hero .sub b{color:var(--ink)}
+.hero .ctas{margin-top:24px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.hero .wait{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:700;box-shadow:var(--sh)}
+.hero .wait i{width:8px;height:8px;border-radius:50%;background:var(--grn);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cue{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:var(--sh);animation:float 2.4s ease-in-out infinite;white-space:nowrap}
+.flash{position:absolute;inset:0;background:#FFFDF4;opacity:0;pointer-events:none}
+.arrive{position:relative;overflow:hidden;background:linear-gradient(178deg,#CDE7F8 0%,#EAF4FD 46%,#FFFDF4 100%);padding:clamp(64px,9vw,120px) 20px;text-align:center}
+.adeco{position:absolute;pointer-events:none}
+.ac1{left:-3%;top:12%;width:clamp(110px,15vw,210px);animation:float 6s ease-in-out infinite}
+.ac2{right:-2%;bottom:10%;width:clamp(80px,11vw,150px);animation:float 7.5s ease-in-out infinite reverse}
+.apl{right:9%;top:14%;width:clamp(110px,14vw,200px)}
+.cap2{position:relative}
+.cap2 span{display:block;font-size:clamp(16px,1.8vw,19px);font-weight:700;color:#4E6E86}
+.cap2 b{display:block;margin-top:10px;font-size:clamp(24px,3.4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.4;color:var(--ink)}
+@media(max-width:720px){.apl{display:none}}
+@media(max-width:720px){.pin{height:280vh}.ly.bld{right:0;bottom:37%;width:60vw}.ly.kid{width:80vw;margin-left:-40vw}.ov{padding-top:15vh}.cue{bottom:3vh}}
+@media(prefers-reduced-motion:reduce){.pin{height:auto}.scene{position:relative;height:90vh}.ov{opacity:1!important}.cue,.flash{display:none}.hero .wait i,.cue{animation:none}}
+/* worry */
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:46px}
+.w{background:var(--card);border-radius:18px;padding:28px 26px;box-shadow:var(--sh)}
+.w:nth-child(1){background:linear-gradient(170deg,#FFF8E0,#FFF1C2)}
+.w:nth-child(2){background:linear-gradient(170deg,#EDF6FE,#DCEDFB)}
+.w:nth-child(3){background:linear-gradient(170deg,#EDF6FE,#DCEDFB)}
+.w:nth-child(4){background:linear-gradient(170deg,#FFF8E0,#FFF1C2)}
+.w .q{font-size:17px;font-weight:700;line-height:1.55}
+.w .q::before{content:"“";color:var(--sunD);font-size:30px;font-weight:900;line-height:0;vertical-align:-8px;margin-right:3px}
+.w .a{margin-top:12px;font-size:15px;color:var(--sub)}
+.w .a b{color:var(--grn)}
+@media(max-width:860px){.wgrid{grid-template-columns:1fr}}
+/* promises */
+.prom{display:flex;flex-direction:column;gap:clamp(40px,6vw,72px);margin-top:clamp(44px,6vw,60px)}
+.p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.p:nth-child(even) .ph{order:2}
+.p .ph{aspect-ratio:4/3}
+.p .no{display:inline-block;background:var(--sun);border-radius:8px;padding:4px 10px;font-size:13.5px;font-weight:900}
+.p h3{font-size:clamp(22px,2.6vw,28px);margin-top:14px;font-weight:900;letter-spacing:-.03em}
+.p .d{margin-top:12px;color:var(--sub);font-size:16.5px}
+.proof{margin-top:20px;display:grid;gap:9px}
+.proof div{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.proof b{flex:none;background:#EAF4FD;color:var(--grnD);border-radius:8px;padding:3px 10px;font-size:13.5px;font-weight:700}
+.proof span{color:var(--sub)}
+@media(max-width:820px){.p{grid-template-columns:1fr}.p:nth-child(even) .ph{order:0}}
+/* 교육철학 — 히어로와 같은 노랑 그래픽 */
+.hband{position:relative;overflow:hidden;background:linear-gradient(175deg,#FFF1BC 0%,#FFD84D 50%,#FFC93C 100%);color:var(--ink)}
+.hband .in{position:relative;z-index:1}
+.hband .eye{color:#A87708}
+.hband .lead{color:#6B5E35}
+.hband .hdeco{position:absolute;pointer-events:none;z-index:0}
+.hband .hc1{left:3%;top:10%;width:clamp(90px,12vw,160px);animation:float 5.5s ease-in-out infinite}
+.hband .hc2{right:4%;bottom:8%;width:clamp(70px,9vw,120px);animation:float 7s ease-in-out infinite reverse}
+.hband .hst{right:-4%;top:-7%;width:clamp(150px,19vw,280px);animation:float 7s ease-in-out infinite}
+.hband .hpl{left:7%;bottom:14%;width:clamp(100px,14vw,190px)}
+.hband .ps{background:rgba(255,255,255,.45);border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(8px);box-shadow:0 10px 26px rgba(151,112,8,.14)}
+.hband .ps::before{color:var(--coralD)}
+.hband .ps b{color:var(--ink)}
+.hband .ps p{color:#5F563F}
+@media(max-width:720px){.hband .hpl{display:none}.hband .hst{right:-10%;top:-3%}}
+@media(prefers-reduced-motion:reduce){.hband .hdeco{animation:none!important}}
+/* sky bands */
+.band{background:linear-gradient(165deg,#56A8E4 0%,#3E8ECC 55%,#2A6EA6 100%);color:#fff}
+.band .eye{color:#CFE7FB}.band .h2{color:#fff}.band .lead{color:#DCEDFB}
+.ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px;counter-reset:s}
+.ps{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:30px 26px;counter-increment:s;text-align:left}
+.ps::before{content:"0" counter(s);font-weight:900;font-size:15px;color:var(--sun);letter-spacing:.08em}
+.ps b{display:block;font-size:19px;margin:10px 0 8px;font-weight:700}
+.ps p{color:#DCEDFB;font-size:15px}
+@media(max-width:820px){.ph3{grid-template-columns:1fr}}
+/* program */
+.tabs{display:flex;justify-content:center;gap:8px;margin-top:40px;flex-wrap:wrap}
+.tabs button{min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid #DDD6C4;background:#fff;color:var(--sub);font-size:16px;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--sun)}
+.pbox{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:clamp(22px,3.5vw,44px);margin-top:26px}
+.ages{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.ages button{background:none;border:0;font-size:17px;padding:10px 22px;min-height:48px;color:var(--ter);font-weight:500}
+.ages button[aria-selected=true]{color:var(--ink);font-weight:900;box-shadow:inset 0 -3px 0 var(--sunD)}
+.aq{margin-top:30px;font-weight:900;font-size:19px;letter-spacing:-.02em;color:var(--grnD)}
+.ai{margin-top:8px;color:var(--sub);font-size:16px}
+.scroll{overflow-x:auto;margin-top:28px}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:16.5px;border-top:2px solid var(--ink)}
+th,td{padding:17px 12px;text-align:center;border-bottom:1px solid var(--line)}
+thead th{background:#FBF6E8;font-weight:700}
+tbody th{background:#FBF6E8;border-right:1px solid var(--line);width:14%;font-weight:700;white-space:nowrap}
+td.t{border-right:1px solid var(--line);width:28%;font-weight:700}
+td.s{text-align:left;color:var(--sub);font-size:15.5px;line-height:1.6}
+.empty{margin-top:26px;background:var(--cream);border-radius:16px;padding:44px 16px;text-align:center;color:var(--ter)}
+.sched{list-style:none;margin:6px 0 0;padding:0;max-width:680px}
+.sched li{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:16px;padding:17px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.sched time{font-weight:900;color:var(--grn);font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.act{background:var(--cream);border-radius:16px;padding:22px}
+.act b{display:block;font-size:17px}.act span{display:block;color:var(--sub);font-size:15px;margin-top:5px}
+@media(max-width:560px){.acts{grid-template-columns:1fr}.sched li{grid-template-columns:7.4em minmax(0,1fr)}}
+/* wait band */
+.wait .num{font-size:clamp(56px,9vw,104px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--coralD);font-variant-numeric:tabular-nums}
+.wait .num small{font-size:.38em;font-weight:700;color:var(--ink);margin-left:6px;letter-spacing:-.02em}
+.wait .cap{margin-top:16px;font-size:clamp(17px,2vw,20px);font-weight:700}
+.wait .note{margin-top:10px;color:#8A7A3B;font-size:15px}
+.wstats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.ws{background:rgba(255,255,255,.5);border:1.5px solid rgba(255,255,255,.8);backdrop-filter:blur(6px);border-radius:14px;padding:14px 22px;font-size:14.5px;color:#5F563F}
+.ws b{display:block;color:var(--ink);font-size:18px;font-weight:900}
+/* notice + apply */
+.na{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:46px;align-items:start}
+.nl{list-style:none;margin:0;padding:6px 28px;background:var(--card);border-radius:20px;box-shadow:var(--sh)}
+.nl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:16px;align-items:baseline;padding:19px 0;border-bottom:1px solid var(--line);font-size:16px}
+.nl li b{font-weight:700;color:var(--ink);font-size:14.5px}
+.nl li>span{color:var(--sub)}
+.nl li:last-child{border-bottom:0}
+.ap{background:var(--ink);color:#fff;border-radius:20px;padding:34px 30px}
+.ap h3{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1.45}
+.ap h3 em{font-style:normal;color:var(--sun)}
+.ap p{color:#C9C3B4;font-size:15px;margin-top:10px}
+.ap .tel{display:block;font-size:30px;font-weight:900;color:#fff;margin-top:18px;white-space:nowrap;letter-spacing:-.02em}
+.ap ol{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.18);display:grid;gap:9px;font-size:14.5px;color:#C9C3B4;counter-reset:f}
+.ap ol li{counter-increment:f;display:flex;gap:10px}
+.ap ol li::before{content:counter(f);flex:none;width:21px;height:21px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:2px}
+.ap .btn{margin-top:22px;width:100%;background:var(--sun);color:var(--ink)}
+@media(max-width:860px){.na{grid-template-columns:1fr}}
+footer{background:linear-gradient(175deg,#FFE28A,#FFC93C);padding:52px 0 60px;font-size:14px;color:#5A5134}
+footer .fx{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font-size:18px;font-weight:900;color:var(--ink);letter-spacing:-.03em}
+footer p{line-height:1.9}
+.proto{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:60;background:rgba(32,28,18,.82);color:#fff;font-size:11px;padding:4px 10px;border-radius:999px;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.rv{transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.rv.pend{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.hero .wait i{animation:none}}
+
+/* 단일 이미지 카메라 히어로 */
+.pin{height:260vh}
+.scene{background:linear-gradient(180deg,#C9E6F8 0%,#DFF0FB 60%,#E9F3DF 100%)}
+.cam{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;will-change:transform}
+.ov{justify-content:center;padding:0 20px;gap:0}
+@media(max-width:720px){.pin{height:240vh}.ov{padding-top:0}}
+@media(prefers-reduced-motion:reduce){.pin{height:auto}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+<div class="hbar" id="hbar">
+<div class="in">
+<span class="wordmark">봉담꿈꾸는아이들어린이집</span>
+<button class="mb" id="mb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="pills"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="pills" id="pills" aria-label="주 메뉴">
+<a class="pill" href="#promise">어린이집 소개</a>
+<a class="pill" href="#program">교육 프로그램</a>
+<a class="pill dark" href="#apply">입학 상담</a>
+</nav>
+</div>
+</div>
+<div class="pin" id="pin">
+<div class="scene" id="scene">
+<img class="cam" id="cam" src="hero_full.jpg" alt="무지개 아래 손잡고 어린이집으로 달려가는 아이들 일러스트">
+<div class="ov" id="ov">
+<p class="where">어서 오세요, 반가워요</p>
+<h1>아이의 꿈이 시작되는,<span class="l2">봉담꿈꾸는아이들어린이집</span></h1>
+<p class="sub"><b>아이의 하루가 기다려지는 곳, 내 아이의 하루를 믿고 맡길 수 있는 곳.</b></p>
+<div class="ctas"><a class="btn" href="#apply">입학 상담 안내</a><a class="btn wht" href="#promise">세 가지 약속 보기</a></div>
+<p style="margin-top:0"><span class="wait"><i aria-hidden="true"></i>지금 15가정이 입소를 기다리고 있어요</span></p>
+</div>
+</div>
+</div>
+</section>
+
+
+<main>
+<section class="sec">
+<div class="in">
+<div class="c rv"><span class="eye">처음 맡기는 마음</span><h2 class="h2">부모님의 마음, 저희도 알아요</h2></div>
+<div class="wgrid">
+<div class="w rv"><p class="q">밥은 잘 먹을까, 어떤 재료로 만드는 걸까?</p><p class="a">신선한 <b>국내산·유기농 식재료</b>로 만들어요. 맛있어서 아이들이 두 번씩 먹는 밥상이에요.</p></div>
+<div class="w rv"><p class="q">교실에만 있으면 심심하지 않을까?</p><p class="a"><b>한 달에 3~4번</b> 견학과 체험을 떠나요. 교실 밖에서 세상을 직접 만납니다.</p></div>
+<div class="w rv"><p class="q">우리 아이가 어떻게 지내는지 알 수 있을까?</p><p class="a"><b>1년에 2번 부모참여수업</b>으로 직접 보시고, 가정 연계로 매일의 성장을 나눠요.</p></div>
+<div class="w rv"><p class="q">우리 아이, 어떻게 등원시키지?</p><p class="a"><b>통학차량을 운영</b>하고 있어요. 등·하원 길도 안전하게 함께합니다.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="promise" style="background:#fff;border-block:1px solid var(--line)">
+<div class="in">
+<div class="c rv"><span class="eye">세 가지 약속</span><h2 class="h2">우리가 아이들과 함께하는<br>세 가지 약속</h2></div>
+<div class="prom">
+<article class="p rv">
+<div class="ph"><img src="lunch.jpg" alt="쌀밥, 두부 된장국, 불고기, 무생채, 깍두기가 담긴 오늘의 급식판"></div>
+<div><span class="no">약속 01</span><h3>건강하게 자라는 하루</h3><p class="d">신선한 국내산 식재료와 유기농 식재료를 활용해 아이들의 건강한 식생활을 생각합니다.</p>
+<div class="proof"><div><b>국내산·유기농</b><span>급식 식재료 기준</span></div><div><b>두 번씩</b><span>맛있어서 아이들이 다시 찾는 밥상</span></div><div><b>식단 공개</b><span>주간 식단표를 미리 안내해요</span></div></div></div>
+</article>
+<article class="p rv">
+<div class="ph"><img src="farm.jpg" alt="밭에서 고구마를 캐는 아이들"></div>
+<div><span class="no">약속 02</span><h3>세상을 경험하는 하루</h3><p class="d">매달 다양한 견학과 체험활동으로 교실 밖에서도 새로운 세상을 만나게 합니다.</p>
+<div class="proof"><div><b>월 3~4회</b><span>보통 월 1회인 견학을 매주 한 번꼴로</span></div><div><b>주제 연계</b><span>그달의 놀이 주제와 이어지는 장소 선정</span></div><div><b>기록 공유</b><span>다녀온 모습을 사진으로 전해드려요</span></div></div></div>
+</article>
+<article class="p rv">
+<div class="ph"><img src="parents.jpg" alt="체육대회에서 부모님과 선생님의 응원을 받으며 달리는 아이"></div>
+<div><span class="no">약속 03</span><h3>함께 성장하는 하루</h3><p class="d">부모참여수업과 가정 연계를 통해 아이들의 성장을 함께합니다.</p>
+<div class="proof"><div><b>연 2회</b><span>상·하반기 부모참여수업</span></div><div><b>가정 연계</b><span>원과 집이 같은 방향을 바라보도록</span></div><div><b>성장 나눔</b><span>아이의 하루를 꾸준히 전해드려요</span></div></div></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="sec hband c" id="about">
+<svg class="hdeco hc1" viewBox="0 0 160 70" aria-hidden="true"><path d="M28 62a22 22 0 0 1 4-43 30 30 0 0 1 56-8 24 24 0 0 1 41 18 17 17 0 0 1-4 33z" fill="#fff"/></svg>
+<svg class="hdeco hc2" viewBox="0 0 160 70" aria-hidden="true"><path d="M28 62a22 22 0 0 1 4-43 30 30 0 0 1 56-8 24 24 0 0 1 41 18 17 17 0 0 1-4 33z" fill="#fff" opacity=".85"/></svg>
+<svg class="hdeco hst" viewBox="0 0 160 70" aria-hidden="true"><path d="M28 62a22 22 0 0 1 4-43 30 30 0 0 1 56-8 24 24 0 0 1 41 18 17 17 0 0 1-4 33z" fill="#fff" opacity=".95"/></svg>
+<svg class="hdeco hpl" viewBox="0 0 230 90" aria-hidden="true"><path d="M6 72c40 14 92 10 138-16" stroke="#2B2310" stroke-width="2.6" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/><path d="M152 52l66-30-28 40-14-9-10 14-3-16z" fill="#2B2310"/><path d="M190 36l-24 17 3 16 7-11z" fill="#fff" opacity=".35"/></svg>
+<div class="in">
+<span class="eye rv">교육 철학</span>
+<h2 class="h2 rv">더 넓은 세상으로 나아가는<br>첫걸음을 함께하겠습니다</h2>
+<p class="lead rv">가족의 품을 처음 벗어나 스스로 세상을 알아가는<br>소중한 시작점을 든든하게 지켜주겠습니다.</p>
+<div class="ph3">
+<div class="ps rv"><b>가족의 품에서, 천천히 나아가기</b><p>낯선 건 당연하니까요. 아이의 속도를 재촉하지 않고 기다립니다. 따뜻한 눈맞춤과 안정된 애착이 배움의 뿌리가 됩니다.</p></div>
+<div class="ps rv"><b>새로운 관계 속에서 다양한 경험하기</b><p>친구·선생님과 마음을 나누며 함께 살아가는 법을 배웁니다. 매달 떠나는 견학과 체험이 일상에 설렘을 더해요.</p></div>
+<div class="ps rv"><b>놀이 속에서 자신만의 세상 갖추기</b><p>직접 보고, 만지고, 물어보며 스스로 답을 찾아갑니다. 주입식이 아닌 놀이 속에서 자라는 힘을 믿어요.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="program">
+<div class="in">
+<div class="c rv"><span class="eye">교육 프로그램</span><h2 class="h2">놀이로 채우는 아이의 1년</h2><p class="lead">연령별 발달에 맞춘 월별 놀이 주제로 하루하루를 채워요.</p></div>
+<div class="tabs rv" role="tablist" aria-label="교육 프로그램">
+<button role="tab" id="t-y" aria-selected="true" aria-controls="p-y">연간 프로그램</button>
+<button role="tab" id="t-d" aria-selected="false" aria-controls="p-d">하루 일과</button>
+<button role="tab" id="t-a" aria-selected="false" aria-controls="p-a">특색 활동</button>
+</div>
+<div class="pbox rv">
+<div id="p-y" role="tabpanel" aria-labelledby="t-y"><div class="ages" id="ages" role="tablist" aria-label="연령"></div><div id="ab"></div></div>
+<div id="p-d" role="tabpanel" aria-labelledby="t-d" hidden>
+<ol class="sched">
+<li><time>07:30–09:30</time><span>등원 · 아침 맞이 · 자유놀이</span></li>
+<li><time>09:30–10:00</time><span>오전 간식</span></li>
+<li><time>10:00–11:30</time><span>주제 놀이 · 바깥 놀이 · 견학과 체험</span></li>
+<li><time>11:30–12:30</time><span>점심 식사 · 이 닦기</span></li>
+<li><time>12:30–15:00</time><span>낮잠 · 휴식</span></li>
+<li><time>15:00–15:30</time><span>오후 간식</span></li>
+<li><time>15:30–19:30</time><span>특색 활동 · 하원 · 연장 보육</span></li>
+</ol>
+</div>
+<div id="p-a" role="tabpanel" aria-labelledby="t-a" hidden>
+<div class="acts">
+<div class="act"><b>견학·체험</b><span>한 달에 3~4번, 놀이 주제와 계절에 맞춰 교실 밖으로 나가요.</span></div>
+<div class="act"><b>부모참여수업</b><span>1년에 두 번, 부모님이 아이와 함께 놀이해요.</span></div>
+<div class="act"><b>촉감 체험</b><span>야외활동, 오감을 활용한 체험으로 정서적인 발달에 도움을 줘요.</span></div>
+<div class="act"><b>계절 행사</b><span>생일파티, 명절체험, 체육대회로 함께 축하해요.</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec hband c wait">
+<div class="in">
+<span class="eye rv">입소 대기 현황</span>
+<p class="num rv" id="waitNum">15<small>가정</small></p>
+<p class="cap rv">지금 15가정이 봉담꿈꾸는아이들어린이집을 기다리고 있어요</p>
+<p class="note rv">아이사랑 포털 입소 대기 기준 · 2026년 11월 · 현재 정원 39명이 모두 함께하고 있어요</p>
+<div class="wstats rv">
+<div class="ws"><b>만 0세반</b>대기 14가정</div>
+<div class="ws"><b>만 1세반</b>대기 1가정</div>
+<div class="ws"><b>만 2세반</b>대기 없이 상담 가능</div>
+</div>
+<div class="wstats rv">
+<div class="ws"><b>2008년 개원</b>18년의 보육 경험</div>
+<div class="ws"><b>9개 반 · 정원 39명</b>연령별 소규모 반 편성</div>
+<div class="ws"><b>보육교직원 12명</b>원장 · 보육교사 10명 · 조리사</div>
+<div class="ws"><b>통학차량 · 야간연장 보육</b>맞벌이 가정도 안심</div>
+</div>
+<p class="rv" style="margin-top:32px"><a class="btn" href="#apply">우리 아이 자리 상담받기</a></p>
+</div>
+</section>
+
+<section class="sec" id="contact">
+<div class="in">
+<div class="c rv"><span class="eye">원 안내</span><h2 class="h2">오시는 길과 입학 안내</h2><p class="lead">궁금한 점은 전화로 편하게 물어보세요.</p></div>
+<div class="na" id="apply">
+<ul class="nl rv">
+<li><b>운영 시간</b><span>평일 07:30 – 19:30 · 야간연장 보육 운영</span></li>
+<li><b>오시는 길</b><span>경기도 화성시 봉담읍 와우로119번길 36-7</span></li>
+<li><b>통학 차량</b><span>운영하고 있어요</span></li>
+<li><b>반 구성</b><span>만 0세 ~ 만 2세 · 9개 반 · 정원 39명</span></li>
+<li><b>개원</b><span>2008년 · 보육교직원 12명이 함께해요</span></li>
+</ul>
+<aside class="ap rv">
+<h3>우리 아이의 첫 어린이집,<br><em>직접 보고</em> 결정하세요</h3>
+<p>전화 한 통이면 원 방문 상담이 예약돼요. 교실과 급식실을 직접 보여드립니다.</p>
+<a class="tel" href="tel:0312222255">031-222-2255</a>
+<ol>
+<li>전화로 편한 방문 시간을 예약해요</li>
+<li>원을 둘러보고 궁금한 점을 물어보세요</li>
+<li>아이사랑 포털에서 입소 대기를 신청해요</li>
+<li>아이의 속도에 맞춰 천천히 적응해요</li>
+</ol>
+<a class="btn" href="tel:0312222255">전화로 상담 예약하기</a>
+</aside>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="in fx">
+<div><b>봉담꿈꾸는아이들어린이집</b><p style="margin-top:8px">아이의 하루가 기다려지는 곳,<br>내 아이의 하루를 믿고 맡길 수 있는 곳.</p></div>
+<div><p>경기도 화성시 봉담읍 와우로119번길 36-7<br>전화 031-222-2255 · 평일 07:30–19:30 · 야간연장 보육 운영<br>© 봉담꿈꾸는아이들어린이집</p></div>
+</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const pills=$('#pills'),mb=$('#mb');
+mb.addEventListener('click',()=>{const o=pills.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+pills.addEventListener('click',e=>{if(e.target.closest('a')){pills.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+const hb=$('#hbar');
+addEventListener('scroll',()=>hb.classList.toggle('stuck',scrollY>8),{passive:true});
+
+const ids=['y','d','a'];
+ids.forEach(t=>$('#t-'+t).addEventListener('click',()=>ids.forEach(x=>{$('#t-'+x).setAttribute('aria-selected',x===t);$('#p-'+x).hidden=x!==t})));
+
+const AGES=[
+{l:'만 0세',q:'“안정된 애착과 탐색으로 세상과 만나다.”',i:'영아는 교사와의 안정된 애착 속에서 기본적인 신뢰감을 형성합니다. 울음, 표정, 몸짓 등 작은 신호에도 민감히 반응해 주는 환경에서 아이는 편안함을 느끼며, 빛·소리·촉감·움직임 등 감각 탐색을 통해 세상과 소통하기 시작합니다. 일상생활(먹기·잠·배변 등)의 리듬을 안정적으로 경험하면서 자기와 환경을 구분해 가고, 몸과 마음이 조화롭게 자랍니다.',
+m:[{m:'3월',t:'처음이에요',s:'처음 만나요 · 부모님과 살펴봐요 · 편안해졌어요'},
+{m:'4월',t:'새로운 선생님을 만나요',s:'새로운 선생님을 만나요 · 선생님과 놀이해요 · 선생님과 함께해요 · 봄과 만나요'},
+{m:'5월',t:'느껴요 1',s:'음식을 느껴요 · 포근함을 느껴요 · 깨끗함을 느껴요'},
+{m:'6월',t:'느껴요 2',s:'즐거움을 느껴요 · 자연을 느껴요'},
+{m:'7월',t:'움직이며 놀아요 1',s:'누워서 놀아요 · 물에서 놀아요 · 앉아서 놀아요 · 온몸으로 놀아요'},
+{m:'8월',t:'움직이며 놀아요 2',s:'기어다니며 놀아요 · 손으로 잡으며 놀아요 · 서고 걸으며 놀아요'},
+{m:'9월',t:'놀잇감이 좋아요 1',s:'놀잇감이 움직여요 · 놀잇감에 구멍이 있어요 · 놀잇감으로 까꿍 놀이를 해요'},
+{m:'10월',t:'놀잇감이 좋아요 2',s:'가을 놀잇감으로 놀아요 · 놀잇감이 굴러가요 · 놀잇감에서 소리가 나요'},
+{m:'11월',t:'좋아하는 놀이를 해요 1',s:'공놀이가 재밌어요 · 헝겊 천 놀이가 재밌어요 · 통 상자 놀이가 재밌어요'},
+{m:'12월',t:'좋아하는 놀이를 해요 2',s:'그릇 놀이가 재밌어요 · 악기 놀이가 재밌어요 · 겨울 놀이가 재밌어요'},
+{m:'1월',t:'사랑해요 1',s:'함께 해요 · 함께 안아요 · 함께 마주봐요'},
+{m:'2월',t:'사랑해요 2',s:'함께 웃어요 · 함께 사랑해요'}]},
+{l:'만 1세',q:'“믿음 속에서 몸과 마음을 느끼기 시작해요.”',i:'부모님과 웃으며 헤어지는 연습에서 한 해가 시작됩니다. 눈·손·입·코·귀로 주변을 느껴 보고, 스스로 찾고 말하고 움직이는 경험을 조금씩 늘려 가요. 바깥 놀이가 익숙해질 무렵에는 아이마다 좋아하는 놀이가 생기고, 다 같이 어울리는 즐거움까지 알아 갑니다.',
+m:[{m:'3월',t:'어린이집에서 놀아요',s:'어린이집에서 놀아요 · 부모님과 웃으며 헤어져요 · 선생님, 친구들과 만나요'},
+{m:'4월',t:'새로운 환경에서 놀아요',s:'우리 원이 궁금해요 · 봄이 왔어요 · 따스한 봄을 만나요 · 봄나들이를 가요'},
+{m:'5월',t:'느낄 수 있어요 1',s:'눈으로 느낄 수 있어요 · 손으로 느낄 수 있어요 · 감정을 느낄 수 있어요 · 가족의 사랑을 느낄 수 있어요'},
+{m:'6월',t:'느낄 수 있어요 2',s:'입으로 느낄 수 있어요 · 코로 느낄 수 있어요 · 귀로 느낄 수 있어요 · 온몸으로 느낄 수 있어요'},
+{m:'7월',t:'즐겁게 놀아요 1',s:'즐겁게 씻어요 · 즐겁게 까꿍 놀이해요 · 즐겁게 물놀이해요'},
+{m:'8월',t:'즐겁게 놀아요 2',s:'놀잇감으로 즐겁게 놀이해요 · 놀잇감으로 함께 놀이해요 · 놀잇감이 재미있어요'},
+{m:'9월',t:'스스로 할 수 있어요',s:'스스로 찾을 수 있어요 · 스스로 말할 수 있어요 · 스스로 탈 수 있어요 · 스스로 할 수 있어요'},
+{m:'10월',t:'즐겁게 움직여요 1',s:'바깥으로 나가요 · 즐겁게 바깥 놀이해요 · 즐겁게 가을 놀이해요'},
+{m:'11월',t:'즐겁게 움직여요 2',s:'즐겁게 몸을 움직여요 · 즐겁게 놀잇감을 찾아요 · 즐겁게 움직일 수 있어요'},
+{m:'12월',t:'내가 좋아하는 놀이에요 1',s:'내가 좋아하는 그림책이에요 · 내가 좋아하는 춤이에요 · 내가 좋아하는 겨울 놀이에요'},
+{m:'1월',t:'내가 좋아하는 놀이에요 2',s:'내가 좋아하는 흉내 놀이에요 · 내가 좋아하는 쉬 응가 놀이에요'},
+{m:'2월',t:'함께해서 즐거워요',s:'다 같이 놀이해요 · 선생님과 함께해서 즐거워요'}]},
+{l:'만 2세',q:'“나를 알고, 우리를 만나요.”',i:'우리 반과 가족에서 출발해 동물, 탈것, 색과 모양으로 관심을 넓혀 갑니다. 봄·여름·가을·겨울을 몸으로 겪으며 스스로 할 수 있는 일이 늘고, 친구와 사이좋게 지내는 방법을 배워요. 한 해의 끝에는 형님 반을 기대하며 성장을 확인합니다.',
+m:[{m:'3월',t:'어린이집은 즐거워요',s:'난 우리 반 어린이에요 · 부모님과 인사해요 · 우리 반 선생님과 친구들이에요 · 우리 반에서 편하고 즐겁게 지내요'},
+{m:'4월',t:'봄을 만나요',s:'바깥에서 봄을 느껴요 · 꿈틀꿈틀 벌레를 만나요 · 봄꽃을 만나요 · 봄나들이를 가요'},
+{m:'5월',t:'우리 가족이 좋아요',s:'엄마 아빠가 좋아요 · 사랑하는 우리 가족을 소개해요 · 사랑하는 우리 가족을 따라해요'},
+{m:'6월',t:'나를 알아요',s:'내 이름을 소개해요 · 내 몸을 알아요 · 내가 좋아하는 것을 알아요 · 스스로 할 수 있는 것을 알아요'},
+{m:'7월',t:'여름을 만나요',s:'여름이 왔어요 · 여름 비를 만나요 · 내 몸을 깨끗하게 해요 · 시원한 물놀이를 해요'},
+{m:'8월',t:'동물이랑 즐겁게 놀아요',s:'다양한 동물이 궁금해요 · 동물 가족이 궁금해요 · 동물을 사랑해요 · 동물을 따라해요'},
+{m:'9월',t:'여러 가지 탈것으로 즐겁게 놀아요',s:'다양한 탈것이 궁금해요 · 자동차랑 놀아요 · 기차랑 놀아요 · 바퀴랑 놀아요 · 안전하게 타며 놀아요'},
+{m:'10월',t:'가을을 만나요',s:'가을이 왔어요 · 가을 단풍을 만나요 · 가을 소풍을 떠나요 · 자연물이랑 놀아요'},
+{m:'11월',t:'다양한 색과 모양으로 즐겁게 놀아요',s:'다양한 색이 궁금해요 · 다양한 색이랑 놀아요 · 다양한 모양이 궁금해요 · 다양한 모양이랑 놀아요'},
+{m:'12월',t:'겨울을 만나요',s:'겨울이 왔어요 · 겨울 놀이를 해요 · 행복한 성탄절을 보내요 · 따스한 겨울을 보내요'},
+{m:'1월',t:'우리 반 친구들이 좋아요',s:'친구들이 좋아요 · 친구들과 사이좋게 지내요 · 친구들과 함께 놀아요'},
+{m:'2월',t:'함께 자라요',s:'우리는 이제 3살이에요 · 형님 반이 기대돼요 · 행복했던 우리 반이에요'}]},
+{l:'만 3~4세',q:'“보고 묻고 만지며 세상을 알아가요.”',i:'우리 반과 동네에서 시작해 우리나라와 생활도구까지, 아이의 질문이 자라는 만큼 주제도 함께 넓어집니다. 계절마다 바깥으로 나가 날씨와 자연을 직접 느껴 보고, 생활 속 물·빛·바람처럼 익숙한 것을 새롭게 들여다봐요.',
+m:[{m:'3월',t:'우리 반 알아보기',s:'우리 반의 새로운 환경 · 우리 반의 신나는 하루 · 우리 반에서 만난 친구들 · 함께 놀이하는 우리 반'},
+{m:'4월',t:'봄 느껴보기',s:'따스한 봄 풍경 · 포근한 봄 날씨 · 식물과 우리 생활 · 동물과 우리 생활 · 자연과 어울려 사는 우리'},
+{m:'5월',t:'나와 가족 알아보기',s:'소중한 나의 몸 · 특별한 나 · 사랑하는 우리 가족 · 행복한 우리 집'},
+{m:'6월',t:'우리 동네 알아보기',s:'궁금한 우리 동네 모습 · 재밌는 우리 동네 생활 · 친숙한 우리 동네 사람들 · 도움을 주는 우리 동네 기관'},
+{m:'7월',t:'여름 느껴보기',s:'활기찬 여름 풍경 · 쨍쨍한 여름 날씨 · 즐거운 운동과 휴식 · 맛있는 음식과 건강 · 안전한 놀이와 생활'},
+{m:'8월',t:'교통기관 알아보기',s:'다양한 육상 교통기관 · 다양한 항공/해상 교통기관 · 즐거운 교통 생활 · 일하는 교통기관'},
+{m:'9월',t:'우리나라 알아보기',s:'우리나라의 생활 모습 · 우리나라의 놀이 · 우리나라의 옛날과 오늘날 · 우리나라의 자랑거리 · 우리나라의 예술 문화'},
+{m:'10월',t:'가을 느껴보기',s:'화창한 가을 풍경 · 청명한 가을 날씨 · 건강한 가을 · 즐거운 가을 나들이'},
+{m:'11월',t:'환경과 생활 알아보기',s:'우리 생활 속 돌과 흙 · 우리 생활 속 물 · 우리 생활 속 빛 · 우리 생활 속 바람과 공기'},
+{m:'12월',t:'겨울 느껴보기',s:'눈 내리는 겨울 풍경 · 차가운 겨울 날씨 · 튼튼한 겨울 · 사랑이 가득한 겨울 · 신나는 겨울 놀이'},
+{m:'1월',t:'생활도구 알아보기',s:'편리한 생활도구 · 도구를 움직이는 힘 · 도구로서의 미디어 · 좋아하는 생활도구'},
+{m:'2월',t:'성장한 우리 느껴보기',s:'6살이 된 우리 · 형님이 될 준비 · 동생들에게 알려줄 것 · 즐거웠던 우리 반'}]},
+{l:'만 5세',q:'“스스로 탐구하고, 다음을 준비해요.”',i:'동네와 교통기관, 지구촌과 환경까지 스스로 묻고 찾아보는 탐구 중심의 한 해입니다. 자기 생각을 말하고 친구와 함께 결론을 만들어 보는 경험을 쌓고, 초등학교 입학을 기대하며 즐겁게 마무리합니다.',
+m:[{m:'3월',t:'우리 반 탐구하기',s:'새로운 우리 반 · 우리 반의 신나는 하루 · 정다운 친구들 · 함께 만드는 우리 반'},
+{m:'4월',t:'봄 맞이하기',s:'아름다운 봄 풍경 · 기분 좋은 봄 날씨 · 알고 싶은 동식물 · 동식물과 우리 생활 · 자연과 공생하는 우리'},
+{m:'5월',t:'나와 가족 탐구하기',s:'건강한 나의 몸과 마음 · 사랑하는 우리 가족 · 가족의 구조 · 다양한 가족의 문화'},
+{m:'6월',t:'우리 동네 탐구하기',s:'평화로운 우리 동네 모습 · 즐거운 우리 동네 생활 · 정다운 우리 동네 사람들 · 우리 동네 전통과 문화'},
+{m:'7월',t:'여름 맞이하기',s:'활기찬 여름 풍경 · 뜨거운 여름 날씨 · 깨끗한 나와 환경 · 맛있는 음식과 건강 · 안전한 생활과 놀이'},
+{m:'8월',t:'교통기관 탐구하기',s:'교통기관의 종류 · 도움을 주는 교통기관 · 교통기관의 변천 과정과 구조 · 교통 통신과 교통 생활'},
+{m:'9월',t:'지구촌 탐구하기',s:'우리나라 사람들의 생활 · 우리나라의 자랑거리 · 지구촌 사람들의 생활 · 지구촌의 문화유산 · 지구촌의 자연과 사회현상'},
+{m:'10월',t:'가을 맞이하기',s:'평온한 가을 풍경 · 시원한 가을 날씨 · 풍요로운 가을 · 행복한 우리의 가을'},
+{m:'11월',t:'환경과 생활 탐구하기',s:'돌, 흙과 우리 생활 · 물과 우리 생활 · 빛과 우리 생활 · 바람, 공기와 우리 생활'},
+{m:'12월',t:'겨울 맞이하기',s:'아름다운 겨울 풍경 · 쌀쌀한 겨울 날씨 · 겨울철 건강과 안전 · 이웃과 함께하는 겨울 · 즐거운 한 해 마무리'},
+{m:'1월',t:'생활도구 활용하기',s:'도움을 주는 생활도구 · 생활도구를 움직이는 힘 · 생활도구로서의 미디어 · 미래의 생활도구'},
+{m:'2월',t:'새로운 시작 기대하기',s:'8살이 된 우리 · 궁금한 초등학교 · 즐거웠던 우리 원 · 행복 가득한 졸업'}]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=0;
+function ra(){
+$('#ages').innerHTML=AGES.map((a,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}">${esc(a.l)}</button>`).join('');
+const a=AGES[cur];
+if(!a.m){$('#ab').innerHTML=`<div class="empty">${esc(a.l)} 연간 프로그램을 준비하고 있어요.</div>`;return}
+const rows=a.m.map(g=>`<tr><th scope="row">${esc(g.m)}</th><td class="t">${esc(g.t)}</td><td class="s">${esc(g.s)}</td></tr>`).join('');
+$('#ab').innerHTML=`<p class="aq">${esc(a.q)}</p><p class="ai">${esc(a.i)}</p><div class="scroll"><table><thead><tr><th scope="col">월</th><th scope="col">이달의 주제</th><th scope="col">이렇게 놀이해요</th></tr></thead><tbody>${rows}</tbody></table></div><p class="small">월별 주제는 아이들의 흥미와 계절에 따라 달라질 수 있어요.</p>`;
+}
+$('#ages').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;ra()}});
+ra();
+
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pend');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)el.classList.add('pend');io.observe(el)});
+}
+
+const pin=document.getElementById('pin');
+if(pin && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+const cam=document.getElementById('cam'),ov=document.getElementById('ov'),cue=document.getElementById('cue');
+const CFG={
+wide:{src:'hero_full.jpg',iw:1456,ih:819,f0:[.50,.62],f1:[.74,.12],s1:2.2},
+tall:{src:'hero_tall.jpg',iw:941,ih:1672,f0:[.46,.74],f1:[.72,.30],s1:1.9}
+};
+let C=CFG.wide;
+function pick(){const w=(innerWidth/innerHeight<0.9)?CFG.tall:CFG.wide;if(C!==w||!cam.getAttribute('src')||cam.getAttribute('src')!==w.src){C=w;cam.src=w.src}}
+pick();
+const lerp=(a,b,t)=>a+(b-a)*t, cl=v=>v<0?0:v>1?1:v, sm=t=>t*t*(3-2*t);
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+let tick=false;
+function up(){
+tick=false;
+const vw=innerWidth, vh=innerHeight;
+const total=pin.offsetHeight-vh;
+const p=cl(-pin.getBoundingClientRect().top/total);
+const t=sm(seg(p,0,.85));
+// 카메라: 아이들(0.50,0.62) → 종이비행기 하늘(0.74,0.12)
+const fx=lerp(C.f0[0],C.f1[0],t), fy=lerp(C.f0[1],C.f1[1],t), sc=lerp(1,C.s1,t);
+// cover: 어느 화면에서든 꽉 채우고, 포커스(아이들→비행기) 중심으로 크롭
+const A=C.iw/C.ih, V=vw/vh;
+let cw,chh;
+if(V>A){cw=vw;chh=vw/A}else{chh=vh;cw=vh*A}
+const ox=(vw-cw)/2, oy=(vh-chh)/2;
+cam.style.width=cw+'px'; cam.style.height=chh+'px'; cam.style.left=ox+'px'; cam.style.top=oy+'px';
+const exEl=fx*cw, eyEl=fy*chh;
+let tx=vw/2-(ox+exEl), ty=vh/2-(oy+eyEl);
+const txMax=-ox-exEl*(1-sc), txMin=vw-ox-exEl-(cw-exEl)*sc;
+tx=Math.min(Math.max(tx,txMin),txMax);
+const tyMax=-oy-eyEl*(1-sc), tyMin=vh-oy-eyEl-(chh-eyEl)*sc;
+ty=Math.min(Math.max(ty,tyMin),tyMax);
+cam.style.transformOrigin=`${exEl}px ${eyEl}px`;
+cam.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
+const o=seg(p,.62,.82);
+ov.style.opacity=o; ov.style.pointerEvents=o>.5?'auto':'none';
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(up)}},{passive:true});
+addEventListener('resize',()=>{pick();up()}); up();
+}
+}
+</script>
+</body>
+</html>
