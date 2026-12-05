@@ -89,7 +89,13 @@ button{font:inherit;cursor:pointer}
 @keyframes blink{50%{opacity:.3}}
 @keyframes float{50%{transform:translateY(-10px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.cue{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:var(--sh);animation:float 2.4s ease-in-out infinite;white-space:nowrap}
+.cue{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:4vh;background:rgba(255,255,255,.92);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:var(--sh);animation:float 2.4s ease-in-out infinite;white-space:nowrap}
+.cue{display:none}
+.pin.static{height:auto}
+.pin.static .scene{position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px)}
+.pin.static .cam{left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;object-position:50% 50%}
+.pin.static .ov{opacity:1!important;pointer-events:auto!important;justify-content:flex-start;padding-top:7vh}
+.pin.static .cue{display:block}
 .flash{position:absolute;inset:0;background:#FFFDF4;opacity:0;pointer-events:none}
 .arrive{position:relative;overflow:hidden;background:linear-gradient(178deg,#CDE7F8 0%,#EAF4FD 46%,#FFFDF4 100%);padding:clamp(64px,9vw,120px) 20px;text-align:center}
 .adeco{position:absolute;pointer-events:none}
@@ -236,6 +242,7 @@ footer p{line-height:1.9}
 <div class="pin" id="pin">
 <div class="scene" id="scene">
 <img class="cam" id="cam" src="hero_full.jpg" alt="무지개 아래 손잡고 어린이집으로 달려가는 아이들 일러스트">
+<div class="cue" aria-hidden="true">아래로 내려보세요 ↓</div>
 <div class="ov" id="ov">
 <p class="where">어서 오세요, 반가워요</p>
 <h1>아이의 꿈이 시작되는,<span class="l2">봉담꿈꾸는아이들어린이집</span></h1>
@@ -493,14 +500,19 @@ const CFG={
 wide:{src:'hero_full.jpg',iw:1456,ih:819,f0:[.50,.62],f1:[.74,.12],s1:2.2},
 tall:{src:'hero_tall.jpg',iw:941,ih:1672,f0:[.46,.74],f1:[.72,.30],s1:1.9}
 };
-let C=CFG.wide;
-function pick(){const w=(innerWidth/innerHeight<0.9)?CFG.tall:CFG.wide;if(C!==w||!cam.getAttribute('src')||cam.getAttribute('src')!==w.src){C=w;cam.src=w.src}}
+let C=CFG.wide,STATIC=false;
+function pick(){
+STATIC=innerWidth/innerHeight<0.9;
+pin.classList.toggle('static',STATIC);
+if(STATIC){if(cam.getAttribute('src')!=='hero_mobile.jpg'){cam.src='hero_mobile.jpg'}cam.removeAttribute('style');ov.style.opacity=1;ov.style.pointerEvents='auto';return}
+const w=CFG.wide;if(C!==w||!cam.getAttribute('src')||cam.getAttribute('src')!==w.src){C=w;cam.src=w.src}}
 pick();
 const lerp=(a,b,t)=>a+(b-a)*t, cl=v=>v<0?0:v>1?1:v, sm=t=>t*t*(3-2*t);
 const seg=(p,a,b)=>cl((p-a)/(b-a));
 let tick=false;
 function up(){
 tick=false;
+if(STATIC)return;
 const vw=innerWidth, vh=innerHeight;
 const total=pin.offsetHeight-vh;
 const p=cl(-pin.getBoundingClientRect().top/total);
