@@ -14,6 +14,8 @@ import datetime
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 URL = "https://school.kbizin.com/daycare/gyeonggi/hwaseongsi-hyohaenggu/bongdamkkumkkuneunaideul"
@@ -23,13 +25,33 @@ ALWAYS_SHOW = (0, 1, 2)          # 대기가 0명이어도 보여 줄 반
 MAX_REASONABLE = 300             # 이보다 크면 잘못 읽은 것으로 보고 중단
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={
-        "User-Agent": "bongdam-daycare-site/1.0 (+https://dreamingchildren.github.io/)",
-        "Accept-Language": "ko",
-    })
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+HEADERS = {
+    "User-Agent": "bongdam-daycare-site/1.0 (+https://dreamingchildren.github.io/)",
+    "Accept": "text/html",
+    "Accept-Language": "ko",
+}
+RETRY_CODES = (408, 425, 429, 500, 502, 503, 504)
+
+
+def fetch(url, tries=4):
+    """한 번에 안 될 때가 있어 간격을 두고 다시 부른다. 하루 한 번, 한 쪽만 읽는다."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code in RETRY_CODES and i < tries - 1:
+                print(f"  {e.code} 응답, {60 * (i + 1)}초 뒤 다시 시도")
+                time.sleep(60 * (i + 1))
+                continue
+            raise
+        except urllib.error.URLError:
+            if i < tries - 1:
+                print(f"  연결 실패, {60 * (i + 1)}초 뒤 다시 시도")
+                time.sleep(60 * (i + 1))
+                continue
+            raise
 
 
 def to_text(html):
