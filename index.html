@@ -223,6 +223,19 @@ footer p{line-height:1.9}
 .ov{justify-content:center;padding:0 20px;gap:0}
 @media(max-width:720px){.pin{height:240vh}.ov{padding-top:0}}
 @media(prefers-reduced-motion:reduce){.pin{height:auto}}
+/* popup — 공지 팝업 */
+.pop{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(40,34,22,.55)}
+.pop.on{display:flex;animation:popIn .22s ease-out}
+@keyframes popIn{from{opacity:0}to{opacity:1}}
+.pw{position:relative;width:min(440px,92vw);background:#CCE5FD;border-radius:18px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.3)}
+.pw>img{display:block;width:100%;height:auto;max-height:calc(100vh - 170px);object-fit:contain}
+.px{position:absolute;top:0;right:0;width:12%;aspect-ratio:1;background:transparent;border:0;cursor:pointer;border-radius:50%}
+.px:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 10px 12px 16px;background:#CCE5FD}
+.pf label{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#344976;cursor:pointer;user-select:none}
+.pf input{width:17px;height:17px;accent-color:#344976;cursor:pointer}
+.pf button{min-height:38px;padding:0 22px;border:0;border-radius:999px;background:#344976;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+@media(max-width:480px){.pf{padding:9px 9px 9px 13px}.pf label{font-size:13px}.pf button{padding:0 18px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ5N2LRLV1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NJ5N2LRLV1');</script>
@@ -399,6 +412,16 @@ footer p{line-height:1.9}
 </div>
 </footer>
 
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="어린이집 공지">
+<div class="pw">
+<img src="popup.jpg" alt="3월부터 시작하는 영어 시간 안내 - 원어민 선생님과 함께 매주 한 번 수업합니다">
+<div class="pf">
+<label><input type="checkbox" id="popToday">오늘 하루 보지 않기</label>
+<button type="button" id="popClose">닫기</button>
+</div>
+<button class="px" id="popX" type="button" aria-label="공지 닫기"></button>
+</div>
+</div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -542,6 +565,28 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(up)}},{
 addEventListener('resize',()=>{pick();up()}); up();
 }
 }
+/* popup */
+(function(){
+const pop=document.getElementById('pop'),KEY='bd_popup_hide';
+if(!pop)return;
+const today=new Date().toDateString();
+let hidden=false;try{hidden=localStorage.getItem(KEY)===today}catch(e){}
+function close(saveToday){
+if(saveToday===true){try{localStorage.setItem(KEY,today)}catch(e){}}
+pop.classList.remove('on');document.body.style.overflow='';
+}
+function open(){
+pop.classList.add('on');document.body.style.overflow='hidden';
+document.getElementById('popX').focus({preventScroll:true});
+if(window.gtag)gtag('event','popup_view',{popup_name:'hello_english'});
+}
+function closeChecked(){close(document.getElementById('popToday').checked)}
+document.getElementById('popX').addEventListener('click',closeChecked);
+document.getElementById('popClose').addEventListener('click',closeChecked);
+pop.addEventListener('click',e=>{if(e.target===pop)closeChecked()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))closeChecked()});
+if(!hidden)open();
+})();
 </script>
 </body>
 </html>
