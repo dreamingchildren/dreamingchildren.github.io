@@ -89,7 +89,7 @@ button{font:inherit;cursor:pointer}
 @keyframes blink{50%{opacity:.3}}
 @keyframes float{50%{transform:translateY(-10px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.cue{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:4vh;background:rgba(255,255,255,.92);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:var(--sh);animation:float 2.4s ease-in-out infinite;white-space:nowrap}
+.cue{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:4vh;background:rgba(255,255,255,.92);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:var(--sh);animation:float 2.4s ease-in-out infinite;white-space:nowrap;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .cue{display:none}
 .pin.static{height:auto}
 .pin.static .scene{position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px)}
@@ -257,13 +257,13 @@ footer p{line-height:1.9}
 <div class="pin" id="pin">
 <div class="scene" id="scene">
 <img class="cam" id="cam" src="hero_full.jpg" alt="무지개 아래 손잡고 어린이집으로 달려가는 아이들 일러스트">
-<div class="cue" aria-hidden="true">아래로 내려보세요 ↓</div>
+<a class="cue" href="#intro">어린이집 둘러보기 ↓</a>
 <div class="ov" id="ov">
 <p class="where">어서 오세요, 반가워요</p>
 <h1>아이의 꿈이 시작되는,<span class="l2">봉담꿈꾸는아이들어린이집</span></h1>
 <p class="sub"><b>아이의 하루가 기다려지는 곳, 내 아이의 하루를 믿고 맡길 수 있는 곳.</b></p>
 <div class="ctas"><a class="btn" href="#apply">입학 상담 안내</a><a class="btn wht" href="#promise">세 가지 약속 보기</a></div>
-<p style="margin-top:0"><span class="wait"><i aria-hidden="true"></i>지금 <b class="wnum">20</b>명이 입소를 기다리고 있어요</span></p>
+<p style="margin-top:0"><span class="wait"><i aria-hidden="true"></i><span>지금 <b class="wnum">20</b>명이 입소를 기다리고 있어요</span></span></p>
 </div>
 </div>
 </div>
@@ -271,7 +271,7 @@ footer p{line-height:1.9}
 
 
 <main>
-<section class="sec">
+<section class="sec" id="intro">
 <div class="in">
 <div class="c rv"><span class="eye">처음 맡기는 마음</span><h2 class="h2">부모님의 마음, 저희도 알아요</h2></div>
 <div class="wgrid">
@@ -520,7 +520,7 @@ els.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)el.classList.add(
 
 const pin=document.getElementById('pin');
 if(pin && matchMedia('(prefers-reduced-motion: no-preference)').matches){
-const cam=document.getElementById('cam'),ov=document.getElementById('ov'),cue=document.getElementById('cue');
+const cam=document.getElementById('cam'),ov=document.getElementById('ov');
 const CFG={
 wide:{src:'hero_full.jpg',iw:1456,ih:819,f0:[.50,.62],f1:[.74,.12],s1:2.2},
 tall:{src:'hero_tall.jpg',iw:941,ih:1672,f0:[.46,.74],f1:[.72,.30],s1:1.9}
