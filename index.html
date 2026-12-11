@@ -597,10 +597,12 @@ if(!hidden)open();
     ['#about h2', 'view_about'],
     ['#program h2', 'view_program'],
     ['section.wait .eye', 'view_waiting'],
-    ['#contact h2', 'view_contact']
+    ['#contact h2', 'view_contact'],
+    ['#apply .ap h3', 'view_contact']
   ];
   const nodes = targets.map(([selector, event]) => ({ element: document.querySelector(selector), event, timer: null, sent: false })).filter(item => item.element);
   const popup = document.getElementById('pop');
+  const sentEvents = new Set();
   const canMeasure = () => document.visibilityState === 'visible' && !(popup && popup.classList.contains('on'));
   const halfVisible = element => {
     const r = element.getBoundingClientRect();
@@ -614,15 +616,16 @@ if(!hidden)open();
     const byElement = new Map(nodes.map(item => [item.element, item]));
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       const item = byElement.get(entry.target);
-      if (!item || item.sent) return;
+      if (!item || item.sent || sentEvents.has(item.event)) return;
       if (!entry.isIntersecting || entry.intersectionRatio < 0.5 || !canMeasure()) {
         clearTimeout(item.timer); item.timer = null; return;
       }
       if (item.timer !== null) return;
       item.timer = setTimeout(() => {
         item.timer = null;
-        if (!item.sent && canMeasure() && halfVisible(item.element) && typeof gtag === 'function') {
+        if (!item.sent && !sentEvents.has(item.event) && canMeasure() && halfVisible(item.element) && typeof gtag === 'function') {
           item.sent = true;
+          sentEvents.add(item.event);
           gtag('event', item.event);
           observer.unobserve(item.element);
         }
@@ -631,7 +634,7 @@ if(!hidden)open();
     const refresh = () => {
       cancelTimers();
       observer.disconnect();
-      if (canMeasure()) nodes.filter(item => !item.sent).forEach(item => observer.observe(item.element));
+      if (canMeasure()) nodes.filter(item => !sentEvents.has(item.event)).forEach(item => observer.observe(item.element));
     };
     document.addEventListener('visibilitychange', refresh);
     if (popup) new MutationObserver(refresh).observe(popup, { attributes: true, attributeFilter: ['class'] });
