@@ -588,5 +588,62 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on')
 if(!hidden)open();
 })();
 </script>
+<script>
+/* GA4: 구간 제목이 1초 이상 보일 때 페이지당 한 번 기록 */
+(function () {
+  const targets = [
+    ['#intro h2', 'view_intro'],
+    ['#promise h2', 'view_promise'],
+    ['#about h2', 'view_about'],
+    ['#program h2', 'view_program'],
+    ['section.wait .eye', 'view_waiting'],
+    ['#contact h2', 'view_contact']
+  ];
+  const nodes = targets.map(([selector, event]) => ({ element: document.querySelector(selector), event, timer: null, sent: false })).filter(item => item.element);
+  const popup = document.getElementById('pop');
+  const canMeasure = () => document.visibilityState === 'visible' && !(popup && popup.classList.contains('on'));
+  const halfVisible = element => {
+    const r = element.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    const w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
+    const h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    return w * h >= r.width * r.height * 0.5;
+  };
+  const cancelTimers = () => nodes.forEach(item => { clearTimeout(item.timer); item.timer = null; });
+  if ('IntersectionObserver' in window) {
+    const byElement = new Map(nodes.map(item => [item.element, item]));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      const item = byElement.get(entry.target);
+      if (!item || item.sent) return;
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.5 || !canMeasure()) {
+        clearTimeout(item.timer); item.timer = null; return;
+      }
+      if (item.timer !== null) return;
+      item.timer = setTimeout(() => {
+        item.timer = null;
+        if (!item.sent && canMeasure() && halfVisible(item.element) && typeof gtag === 'function') {
+          item.sent = true;
+          gtag('event', item.event);
+          observer.unobserve(item.element);
+        }
+      }, 1000);
+    }), { threshold: [0, 0.5] });
+    const refresh = () => {
+      cancelTimers();
+      observer.disconnect();
+      if (canMeasure()) nodes.filter(item => !item.sent).forEach(item => observer.observe(item.element));
+    };
+    document.addEventListener('visibilitychange', refresh);
+    if (popup) new MutationObserver(refresh).observe(popup, { attributes: true, attributeFilter: ['class'] });
+    refresh();
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest && event.target.closest('a[href^="tel:"]');
+    if (link && typeof gtag === 'function') gtag('event', 'phone_click', { transport_type: 'beacon' });
+  }, true);
+})();
+
+</script>
 </body>
 </html>
+
