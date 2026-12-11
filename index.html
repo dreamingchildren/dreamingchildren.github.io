@@ -571,20 +571,34 @@ const pop=document.getElementById('pop'),KEY='bd_popup_hide';
 if(!pop)return;
 const today=new Date().toDateString();
 let hidden=false;try{hidden=localStorage.getItem(KEY)===today}catch(e){}
+let popupTimer=null,popupTracked=false;
+function updatePopupTimer(){
+clearTimeout(popupTimer);popupTimer=null;
+if(popupTracked||!pop.classList.contains('on')||document.visibilityState!=='visible')return;
+popupTimer=setTimeout(()=>{
+popupTimer=null;
+if(!popupTracked&&pop.classList.contains('on')&&document.visibilityState==='visible'&&window.gtag){
+popupTracked=true;gtag('event','popup_view_1s',{popup_name:'hello_english'});
+}
+},1000);
+}
 function close(saveToday){
 if(saveToday===true){try{localStorage.setItem(KEY,today)}catch(e){}}
 pop.classList.remove('on');document.body.style.overflow='';
+updatePopupTimer();
 }
 function open(){
 pop.classList.add('on');document.body.style.overflow='hidden';
 document.getElementById('popX').focus({preventScroll:true});
 if(window.gtag)gtag('event','popup_view',{popup_name:'hello_english'});
+updatePopupTimer();
 }
 function closeChecked(){close(document.getElementById('popToday').checked)}
 document.getElementById('popX').addEventListener('click',closeChecked);
 document.getElementById('popClose').addEventListener('click',closeChecked);
 pop.addEventListener('click',e=>{if(e.target===pop)closeChecked()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))closeChecked()});
+document.addEventListener('visibilitychange',updatePopupTimer);
 if(!hidden)open();
 })();
 </script>
